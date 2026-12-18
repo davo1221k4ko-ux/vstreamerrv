@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Film Streamer</title>
+</head>
+<body>
+    <h1>Film Streamer</h1>
+    <ul id="film-list"></ul>
+
+    <script>
+        async function fetchFilms() {
+            const response = await fetch('/');
+            const films = await response.json();
+            const filmList = document.getElementById('film-list');
+
+            films.forEach(film => {
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = film.url;
+                a.textContent = film.title;
+                li.appendChild(a);
+                filmList.appendChild(li);
+            });
+        }
+
+        fetchFilms();
+    </script>
+</body>
+</html>
